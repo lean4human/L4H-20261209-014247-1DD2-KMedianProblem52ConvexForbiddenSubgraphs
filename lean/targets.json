@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014247-1DD2-KMedianProblem52ConvexForbiddenSubgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite $K_{2,4}$-free $k$-median graph that fails to be median contain a convex copy of $Q_3^-$ or a convex copy of $K_{2,3}$?",
+          "title": "Convex forbidden subgraphs in k-median graphs (Yan, Xie, Huang and Xu, Problem 5.2)",
+          "value": "An affirmative answer would characterize median graphs within the K₂,₄-free k-median class by excluding two convex configurations. Each configuration would witness a failure of medianity inside a subgraph that retains all ambient shortest paths between its vertices."
+        },
+        "zh": {
+          "statement": "每个不含诱导 $K_{2,4}$ 的非中位有限 $k$-中位图，是否都含有 $Q_3^-$ 或 $K_{2,3}$ 的凸副本？",
+          "title": "Yan、Xie、Huang、Xu 问题 5.2：k-中位图的凸禁子图",
+          "value": "若答案为肯定，则在不含诱导 K₂,₄ 的 k-中位图中，可以用两个凸构形的缺失来刻画中位图。这两个构形都保留其顶点之间的所有环境图最短路径，并在子图内见证中位性的失效。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Meilin Yan",
+          "Yan-Ting Xie",
+          "Zhaoman Huang",
+          "Shou-Jun Xu"
+        ],
+        "locator": "§5, Problem 5.2, printed and PDF p. 13 of arXiv:2612.06800v1.",
+        "path": "README.md",
+        "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu posed the induced-copy question as Problem 1 in arXiv:2304.06453v1. Yan, Xie, Huang and Xu proved the induced-copy conclusion in Theorem 1.2 of arXiv:2612.06800v1 and posed the convex-copy question under the additional K₂,₄-free hypothesis as Problem 5.2.",
+        "revision": "9da5017b463af4b636989c6b6e828420ebbecddf",
+        "sha256": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724"
+      },
+      "state": "preparing",
+      "target_digest": "182e72384522e577787f51f9644ee35abb63e81758b937470b34ad29be029441"
+    }
+  }
 }
