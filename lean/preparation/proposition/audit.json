@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 is excluded by the positive number of distinct medicos. Graphs with one vertex are median.",
+      "clause": "finite-positive-connected",
+      "conclusion": "Universal finite graph and positive k. Fin n covers all finite vertex types up to relabelling. Connectedness follows from existence of a medico in the source, and prevents the unreachable-distance convention from affecting the target.",
+      "definitions": "Universal finite graph and positive k. Fin n covers all finite vertex types up to relabelling. Connectedness follows from existence of a medico in the source, and prevents the unreachable-distance convention from affecting the target.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "All graphs are finite, simple, and undirected unless otherwise stated (p. 4). Every k-median graph is connected (p. 5).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "Universal finite graph and positive k. Fin n covers all finite vertex types up to relabelling. Connectedness follows from existence of a medico in the source, and prevents the unreachable-distance convention from affecting the target.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x=y the interval consists exactly of x. Repeated endpoints are covered.",
+      "clause": "interval",
+      "conclusion": "On a connected graph the natural distance is finite. A vertex on a shortest path gives the stated sum equality. Conversely, shortest walks attaining the two summands concatenate to a shortest walk, which must have distinct vertices.",
+      "definitions": "On a connected graph the natural distance is finite. A vertex on a shortest path gives the stated sum equality. Conversely, shortest walks attaining the two summands concatenate to a shortest walk, which must have distinct vertices.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "I(u,v) is the set of all vertices lying on shortest u,v-paths (p. 2).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "On a connected graph the natural distance is finite. A vertex on a shortest path gives the stated sum equality. Conversely, shortest walks attaining the two summands concatenate to a shortest walk, which must have distinct vertices.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident vertices yield the unique repeated vertex, as follows from zero distance only on identical vertices.",
+      "clause": "medico",
+      "conclusion": "All pairs x,y, with existence and uniqueness of a common vertex in the three ambient intervals. This is the source singleton condition.",
+      "definitions": "All pairs x,y, with existence and uniqueness of a common vertex in the three ambient intervals. This is the source singleton condition.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "A vertex μ ∈ V(G) is called a medico vertex if |I(μ,u,v)| = 1 for all u,v ∈ V(G) (p. 2).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "All pairs x,y, with existence and uniqueness of a common vertex in the three ambient intervals. This is the source singleton condition.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k>n is impossible by injection, and k=1 is included.",
+      "clause": "k-median",
+      "conclusion": "An injective map into the subtype of medicos specifies k distinct eligible vertices, with no exclusion of additional medicos.",
+      "definitions": "An injective map into the subtype of medicos specifies k distinct eligible vertices, with no exclusion of additional medicos.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "At least k distinct vertices μ₁,…,μₖ (abstract and p. 2).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "An injective map into the subtype of medicos specifies k distinct eligible vertices, with no exclusion of additional medicos.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole K₂,₃ is a non-median 2-median graph (Figure 1(a)).",
+      "clause": "non-median",
+      "conclusion": "The negation of universal medico membership is precisely the non-median premise.",
+      "definitions": "The negation of universal medico membership is precisely the non-median premise.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "A graph G is median if every vertex in G is a medico vertex (p. 2).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "The negation of universal medico membership is precisely the non-median premise.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole K₂,₃ satisfies the premise by its vertex count.",
+      "clause": "free",
+      "conclusion": "Mathlib SimpleGraph.Embedding is injective and preserves and reflects adjacency. Thus this excludes exactly induced K₂,₄ with part sizes two and four.",
+      "definitions": "Mathlib SimpleGraph.Embedding is injective and preserves and reflects adjacency. Thus this excludes exactly induced K₂,₄ with part sizes two and four.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "A graph G is H-free if it contains no induced subgraph isomorphic to H (p. 4).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "Mathlib SimpleGraph.Embedding is injective and preserves and reflects adjacency. Thus this excludes exactly induced K₂,₄ with part sizes two and four.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All equal triples fail adjacency. The symmetry and loopless obligations elaborate.",
+      "clause": "cube",
+      "conclusion": "The vertex type Fin 3 → Bool gives eight binary triples. Exactly one coordinate differs along an edge. The target induces on all triples except the constant true function 111, yielding seven vertices. Cube symmetry makes any one deleted vertex equivalent.",
+      "definitions": "The vertex type Fin 3 → Bool gives eight binary triples. Exactly one coordinate differs along an edge. The target induces on all triples except the constant true function 111, yielding seven vertices. Cube symmetry makes any one deleted vertex equivalent.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "Q₃⁻ = Q₃ − {111} (Figure 1(b), p. 3); vertices adjacent iff Hamming distance one (pp. 1–2).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "The vertex type Fin 3 → Bool gives eight binary triples. Exactly one coordinate differs along an edge. The target induces on all triples except the constant true function 111, yielding seven vertices. Cube symmetry makes any one deleted vertex equivalent.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entire vertex set is convex. Q₃ minus 111 embeds in Q₃, but the ambient interval from 110 to 101 contains 111, illustrating the extra condition.",
+      "clause": "convex",
+      "conclusion": "A graph embedding gives an induced graph on its image, and the range condition includes every point of each ambient interval between image vertices. Every convex induced copy conversely supplies such an embedding.",
+      "definitions": "A graph embedding gives an induced graph on its image, and the range condition includes every point of each ambient interval between image vertices. Every convex induced copy conversely supplies such an embedding.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "A vertex set S is convex if I(u,v) ⊆ S for all u,v ∈ S, and an induced subgraph G[S] is convex if S is convex (p. 4).",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "A graph embedding gives an induced graph on its image, and the range condition includes every point of each ambient interval between image vertices. Every convex induced copy conversely supplies such an embedding.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Figure 1(a) itself witnesses realizable hypotheses and the K₂,₃ alternative.",
+      "clause": "disjunction",
+      "conclusion": "Under all the source premises the required alternatives are the two prescribed shapes with ambient convexity. The inclusive disjunction is a single proposition and matches the full question.",
+      "definitions": "Under all the source premises the required alternatives are the two prescribed shapes with ambient convexity. The inclusive disjunction is a single proposition and matches the full question.",
+      "dependencies": "Frozen Target.lean and Mathlib SimpleGraph Metric and Maps.",
+      "hypotheses": "Problem 5.2 (p. 13): Does every non-median K₂,₄-free k-median graph contain a convex Q₃⁻ or a convex K₂,₃?",
+      "nonvacuity": "Figure 1(a) K₂,₃ realizes the full hypotheses for k=2.",
+      "quantifiers": "Under all the source premises the required alternatives are the two prescribed shapes with ambient convexity. The inclusive disjunction is a single proposition and matches the full question.",
+      "scope_and_credit": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1, pp. 1–5 and Problem 5.2 p. 13.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "971601ac705e327c9ee761dcb285fc8e1013db313eaa0a1cbc0d6e5e07400c9a",
+  "repository": "lean4human/L4H-20261209-014247-1DD2-KMedianProblem52ConvexForbiddenSubgraphs",
+  "reviewer_operation": "site-review-guvwBnSN12ruwiz_HIdGQzxGt0wXlclYDd_r2Hd7QJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The actual frozen README and Target.lean were fetched from commit 9da5017b463af4b636989c6b6e828420ebbecddf, and the target SHA-256 equals 182e72384522e577787f51f9644ee35abb63e81758b937470b34ad29be029441. Both publication languages, the source location, the four original proposers, and the Lean definition were matched to the independently extracted fixed PDFs. The frozen target elaborates with Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, autoImplicit=false, and only propext, Classical.choice and Quot.sound in its axiom closure. Yan, Xie, Huang and Xu, arXiv:2612.06800v1 (4 Dec 2026), §5 Problem 5.2 (PDF and printed p. 13), with §§1–2 definitions. The paper states Theorem 1.2 for induced copies and explicitly asks for convex copies under K₂,₄-freeness in Problem 5.2. Problem 5.1 concerns regular graphs and hypercubes. The related fixed TrureTuring theorem convex_subgraph_has_medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 solves nonempty convex-subgraph medico inheritance for Hellmuth and Thekkumpadan Puthiyaveedu’s Problem 3, with convexity and a subgraph supplied as hypotheses. The required existence of a convex copy of either specific pattern remains unverified.",
+  "source_digest": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724",
+  "target_id": "proposition"
+}
