@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则在不含诱导 K₂,₄ 的 k-中位图中，可以用两个凸构形的缺失来刻画中位图。这两个构形都保留其顶点之间的所有环境图最短路径，并在子图内见证中位性的失效。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty graph excluded by k>0 and injection. Coincident vertices automatically have the repeated vertex as unique median. All-pairs quantifiers keep these cases. The vertex count bounds k.",
+        "correspondence": {
+          "conclusion": "Either an induced copy of Q₃ minus 111 closed under ambient intervals or a likewise convex induced K₂,₃ copy.",
+          "correspondence": "Universal finite graph and positive k. Fin n covers all finite vertex types up to relabelling. Connectedness follows from existence of a medico in the source, and prevents the unreachable-distance convention from affecting the target. On a connected graph the natural distance is finite. A vertex on a shortest path gives the stated sum equality. Conversely, shortest walks attaining the two summands concatenate to a shortest walk, which must have distinct vertices. All pairs x,y, with existence and uniqueness of a common vertex in the three ambient intervals. This is the source singleton condition. An injective map into the subtype of medicos specifies k distinct eligible vertices, with no exclusion of additional medicos. The negation of universal medico membership is precisely the non-median premise. Mathlib SimpleGraph.Embedding is injective and preserves and reflects adjacency. Thus this excludes exactly induced K₂,₄ with part sizes two and four. The vertex type Fin 3 → Bool gives eight binary triples. Exactly one coordinate differs along an edge. The target induces on all triples except the constant true function 111, yielding seven vertices. Cube symmetry makes any one deleted vertex equivalent. A graph embedding gives an induced graph on its image, and the range condition includes every point of each ambient interval between image vertices. Every convex induced copy conversely supplies such an embedding. Under all the source premises the required alternatives are the two prescribed shapes with ambient convexity. The inclusive disjunction is a single proposition and matches the full question.",
+          "definitions": "Finite simple undirected graph, shortest-path interval, medico, at least k, non-median, induced-subgraph freeness, binary cube minus 111, complete bipartite graphs, ambient interval closure.",
+          "hypotheses": "Finite graph on Fin n, 0<k, connected, at least k medicos, non-median, no induced K₂,₄.",
+          "reviewer": "site-review-guvwBnSN12ruwiz_HIdGQzxGt0wXlclYDd_r2Hd7QJ8",
+          "scope": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1 (4 Dec 2026), §5 Problem 5.2 (PDF and printed p. 13), with §§1–2 definitions. The paper states Theorem 1.2 for induced copies and explicitly asks for convex copies under K₂,₄-freeness in Problem 5.2. Problem 5.1 concerns regular graphs and hypercubes. The related fixed TrureTuring theorem convex_subgraph_has_medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 solves nonempty convex-subgraph medico inheritance for Hellmuth and Thekkumpadan Puthiyaveedu’s Problem 3, with convexity and a subgraph supplied as hypotheses. The required existence of a convex copy of either specific pattern remains unverified.",
+          "source_statement": "Does every non-median K₂,₄-free k-median graph contain a convex Q₃⁻ or a convex K₂,₃? (§5, p. 13)"
+        },
+        "dependencies": "Mathlib Metric and Maps imports. Graph embedding reflects adjacency, completeBipartiteGraph has the prescribed parts, and connectedness guarantees finite shortest-path distances. Independent frozen-target elaboration succeeded.",
+        "domains": "All finite simple undirected graphs, expressed on arbitrary Fin n, and all positive natural k. Distance is the ambient graph distance.",
+        "evidence": {
+          "audit_sha256": "7435b58c531f9006a9a5371daf8570e3f1e533b6f66d3ad527caa873a63b2d1f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "971601ac705e327c9ee761dcb285fc8e1013db313eaa0a1cbc0d6e5e07400c9a"
+        },
+        "nonvacuity": "Figure 1(a), the full K₂,₃, is a non-median 2-median graph with five vertices, hence K₂,₄-free. It is convex in itself.",
+        "preparer": "site-publication-9da5017b463af4b636989c6b6e828420ebbecddf",
+        "reviewer": "site-review-guvwBnSN12ruwiz_HIdGQzxGt0wXlclYDd_r2Hd7QJ8",
+        "source_sha256": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724",
+        "target_digest": "182e72384522e577787f51f9644ee35abb63e81758b937470b34ad29be029441"
+      },
       "source": {
         "authors": [
           "Meilin Yan",
@@ -37,7 +61,7 @@
         "revision": "9da5017b463af4b636989c6b6e828420ebbecddf",
         "sha256": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "182e72384522e577787f51f9644ee35abb63e81758b937470b34ad29be029441"
     }
   }

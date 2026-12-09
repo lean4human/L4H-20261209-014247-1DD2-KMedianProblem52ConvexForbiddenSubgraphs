@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are simple and undirected. The ambient graph $G$ is connected and $k\\ge 1$ is an integer.",
+      "id": "finite-positive-connected",
+      "lean_fragment": "∀ (n k : ℕ) (G : SimpleGraph (Fin n)),\n    0 < k → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $I_G(x,y)$ for the set of all vertices on shortest $x$–$y$ paths.",
+      "id": "interval",
+      "lean_fragment": "G.dist x z + G.dist z y = G.dist x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex $\\mu$ is a medico if $I_G(\\mu,x)\\cap I_G(\\mu,y)\\cap I_G(x,y)$ has exactly one element for every $x,y\\in V(G)$.",
+      "id": "medico",
+      "lean_fragment": "∀ x y, ∃! z, InInterval G μ x z ∧ InInterval G μ y z ∧ InInterval G x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is $k$-median if it has at least $k$ distinct medicos, and median if every vertex is a medico.",
+      "id": "k-median",
+      "lean_fragment": "Nonempty (Fin k ↪ {μ : Fin n // KMedian52.Medico G μ})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every finite $K_{2,4}$-free $k$-median graph that fails to be median contain a convex copy of $Q_3^-$ or a convex copy of $K_{2,3}$?",
+      "id": "non-median",
+      "lean_fragment": "(¬ ∀ μ, KMedian52.Medico G μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $K_{2,4}$-free means that there is no induced copy of $K_{2,4}$.",
+      "id": "free",
+      "lean_fragment": "(¬ Nonempty (completeBipartiteGraph (Fin 2) (Fin 4) ↪g G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $Q_3^-$ is the induced graph obtained from the 3-cube by deleting the vertex $111$.",
+      "id": "cube",
+      "lean_fragment": "Adj x y := ∃! i : Fin 3, x i ≠ y i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex copy of $H$ is an induced subgraph $G[S]$ isomorphic to $H$, where $I_G(x,y)\\subseteq S$ for every $x,y\\in S$.",
+      "id": "convex",
+      "lean_fragment": "∃ f : H ↪g G,\n    ∀ x y z, InInterval G (f x) (f y) z → z ∈ Set.range f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every finite $K_{2,4}$-free $k$-median graph that fails to be median contain a convex copy of $Q_3^-$ or a convex copy of $K_{2,3}$?",
+      "id": "disjunction",
+      "lean_fragment": "KMedian52.HasConvexCopy (KMedian52.cube.induce {x | x ≠ fun _ => true}) G ∨\n    KMedian52.HasConvexCopy (completeBipartiteGraph (Fin 2) (Fin 3)) G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9da5017b463af4b636989c6b6e828420ebbecddf",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the full Problem 5.2 with the finite connected domain, at least k distinct medicos, induced K₂,₄-freeness and the two ambient-convex alternatives.",
+      "credit": "Meilin Yan, Yan-Ting Xie, Zhaoman Huang and Shou-Jun Xu posed Problem 5.2 on 4 December 2026. Marc Hellmuth and Sandhya Thekkumpadan Puthiyaveedu posed the earlier induced-copy problem, which Yan et al. resolved in Theorem 1.2.",
+      "motivation": "Theorem 1.2 gives two induced obstructions to medianity. A convex obstruction retains every ambient shortest path between its vertices, so the authors ask whether the added K₂,₄-free condition suffices for these stronger witnesses.",
+      "statement": "Does every finite $K_{2,4}$-free $k$-median graph that fails to be median contain a convex copy of $Q_3^-$ or a convex copy of $K_{2,3}$?",
+      "title": "Convex forbidden subgraphs in k-median graphs (Yan, Xie, Huang and Xu, Problem 5.2)"
+    },
+    "zh": {
+      "contribution": "目标准确形式化问题 5.2，包括有限连通图、至少 k 个不同中位顶点、无诱导 K₂,₄ 和两个环境图凸副本的析取。",
+      "credit": "Meilin Yan、Yan-Ting Xie、Zhaoman Huang、Shou-Jun Xu 于 2026 年 12 月 4 日提出问题 5.2。Marc Hellmuth 与 Sandhya Thekkumpadan Puthiyaveedu 提出的较早诱导副本问题由 Yan 等人的定理 1.2 解答。",
+      "motivation": "定理 1.2 给出了非中位性的两个诱导禁构形。凸构形保留其顶点之间的所有环境图最短路径，作者询问额外的无诱导 K₂,₄ 条件能否保证这种更强的见证。",
+      "statement": "每个不含诱导 $K_{2,4}$ 的非中位有限 $k$-中位图，是否都含有 $Q_3^-$ 或 $K_{2,3}$ 的凸副本？",
+      "title": "Yan、Xie、Huang、Xu 问题 5.2：k-中位图的凸禁子图"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014247-1DD2-KMedianProblem52ConvexForbiddenSubgraphs",
+  "review_scope": {
+    "boundary_cases": "Empty graph excluded by k>0 and injection. Coincident vertices automatically have the repeated vertex as unique median. All-pairs quantifiers keep these cases. The vertex count bounds k.",
+    "correspondence": {
+      "conclusion": "Either an induced copy of Q₃ minus 111 closed under ambient intervals or a likewise convex induced K₂,₃ copy.",
+      "correspondence": "Universal finite graph and positive k. Fin n covers all finite vertex types up to relabelling. Connectedness follows from existence of a medico in the source, and prevents the unreachable-distance convention from affecting the target. On a connected graph the natural distance is finite. A vertex on a shortest path gives the stated sum equality. Conversely, shortest walks attaining the two summands concatenate to a shortest walk, which must have distinct vertices. All pairs x,y, with existence and uniqueness of a common vertex in the three ambient intervals. This is the source singleton condition. An injective map into the subtype of medicos specifies k distinct eligible vertices, with no exclusion of additional medicos. The negation of universal medico membership is precisely the non-median premise. Mathlib SimpleGraph.Embedding is injective and preserves and reflects adjacency. Thus this excludes exactly induced K₂,₄ with part sizes two and four. The vertex type Fin 3 → Bool gives eight binary triples. Exactly one coordinate differs along an edge. The target induces on all triples except the constant true function 111, yielding seven vertices. Cube symmetry makes any one deleted vertex equivalent. A graph embedding gives an induced graph on its image, and the range condition includes every point of each ambient interval between image vertices. Every convex induced copy conversely supplies such an embedding. Under all the source premises the required alternatives are the two prescribed shapes with ambient convexity. The inclusive disjunction is a single proposition and matches the full question.",
+      "definitions": "Finite simple undirected graph, shortest-path interval, medico, at least k, non-median, induced-subgraph freeness, binary cube minus 111, complete bipartite graphs, ambient interval closure.",
+      "hypotheses": "Finite graph on Fin n, 0<k, connected, at least k medicos, non-median, no induced K₂,₄.",
+      "reviewer": "site-review-guvwBnSN12ruwiz_HIdGQzxGt0wXlclYDd_r2Hd7QJ8",
+      "scope": "Yan, Xie, Huang and Xu, arXiv:2612.06800v1 (4 Dec 2026), §5 Problem 5.2 (PDF and printed p. 13), with §§1–2 definitions. The paper states Theorem 1.2 for induced copies and explicitly asks for convex copies under K₂,₄-freeness in Problem 5.2. Problem 5.1 concerns regular graphs and hypercubes. The related fixed TrureTuring theorem convex_subgraph_has_medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 solves nonempty convex-subgraph medico inheritance for Hellmuth and Thekkumpadan Puthiyaveedu’s Problem 3, with convexity and a subgraph supplied as hypotheses. The required existence of a convex copy of either specific pattern remains unverified.",
+      "source_statement": "Does every non-median K₂,₄-free k-median graph contain a convex Q₃⁻ or a convex K₂,₃? (§5, p. 13)"
+    },
+    "dependencies": "Mathlib Metric and Maps imports. Graph embedding reflects adjacency, completeBipartiteGraph has the prescribed parts, and connectedness guarantees finite shortest-path distances. Independent frozen-target elaboration succeeded.",
+    "domains": "All finite simple undirected graphs, expressed on arbitrary Fin n, and all positive natural k. Distance is the ambient graph distance.",
+    "nonvacuity": "Figure 1(a), the full K₂,₃, is a non-median 2-median graph with five vertices, hence K₂,₄-free. It is convex in itself.",
+    "preparer": "site-publication-9da5017b463af4b636989c6b6e828420ebbecddf",
+    "reviewer": "site-review-guvwBnSN12ruwiz_HIdGQzxGt0wXlclYDd_r2Hd7QJ8",
+    "source_sha256": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724",
+    "target_digest": "182e72384522e577787f51f9644ee35abb63e81758b937470b34ad29be029441"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Meilin Yan",
+      "Yan-Ting Xie",
+      "Zhaoman Huang",
+      "Shou-Jun Xu"
+    ],
+    "locator": "§5, Problem 5.2, printed and PDF p. 13 of arXiv:2612.06800v1.",
+    "path": "README.md",
+    "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu posed the induced-copy question as Problem 1 in arXiv:2304.06453v1. Yan, Xie, Huang and Xu proved the induced-copy conclusion in Theorem 1.2 of arXiv:2612.06800v1 and posed the convex-copy question under the additional K₂,₄-free hypothesis as Problem 5.2.",
+    "revision": "9da5017b463af4b636989c6b6e828420ebbecddf",
+    "sha256": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724"
+  },
+  "source_digest": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724",
+  "sources": {
+    "README.md": {
+      "sha256": "6fee95b8157e30513f866d7459a62cf7b1ab3adc31fa2c4bb7175a2050dd2724"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Combinatorics.SimpleGraph.Maps\n\n/-- On a connected graph, this is membership in the ambient shortest-path interval. -/\ndef KMedian52.InInterval {V : Type*} (G : SimpleGraph V) (x y z : V) : Prop :=\n  G.dist x z + G.dist z y = G.dist x y\n\n/-- A medico has a unique median with every pair of vertices. -/\ndef KMedian52.Medico {V : Type*} (G : SimpleGraph V) (μ : V) : Prop :=\n  ∀ x y, ∃! z, InInterval G μ x z ∧ InInterval G μ y z ∧ InInterval G x y z\n\n/-- The 3-cube on binary triples. -/\ndef KMedian52.cube : SimpleGraph (Fin 3 → Bool) where\n  Adj x y := ∃! i : Fin 3, x i ≠ y i\n  symm := ⟨by\n    rintro x y ⟨i, hi, unique⟩\n    exact ⟨i, hi.symm, fun j hj => unique j hj.symm⟩⟩\n  loopless := ⟨by\n    intro x h\n    obtain ⟨i, hi, _⟩ := h\n    exact hi rfl⟩\n\n/-- An induced copy whose image is closed under all ambient shortest-path intervals. -/\ndef KMedian52.HasConvexCopy {W V : Type*} (H : SimpleGraph W) (G : SimpleGraph V) : Prop :=\n  ∃ f : H ↪g G,\n    ∀ x y z, InInterval G (f x) (f y) z → z ∈ Set.range f\n\n/-- Yan, Xie, Huang and Xu, Problem 5.2. The deleted cube vertex is `111`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (G : SimpleGraph (Fin n)),\n    0 < k → G.Connected →\n    Nonempty (Fin k ↪ {μ : Fin n // KMedian52.Medico G μ}) →\n    (¬ ∀ μ, KMedian52.Medico G μ) →\n    (¬ Nonempty (completeBipartiteGraph (Fin 2) (Fin 4) ↪g G)) →\n    KMedian52.HasConvexCopy (KMedian52.cube.induce {x | x ≠ fun _ => true}) G ∨\n    KMedian52.HasConvexCopy (completeBipartiteGraph (Fin 2) (Fin 3)) G\n",
+    "state": "preparing",
+    "target_digest": "182e72384522e577787f51f9644ee35abb63e81758b937470b34ad29be029441"
+  },
+  "target_id": "proposition"
+}
